@@ -36,7 +36,7 @@ npx checkout --items 2x1250,1x399 --code SAVE10 --tax 0.07
 | Workflow automations | [`labeler.yml`](.github/workflows/labeler.yml) · [`stale.yml`](.github/workflows/stale.yml) · [`dependabot.yml`](.github/dependabot.yml) · [`CODEOWNERS`](.github/CODEOWNERS) |
 | Secret scanning | Push protection, demoed against a key-shaped string |
 | Wiki | The [Wiki tab](../../wiki) — its own Git repository |
-| Gist | A linked `npm test` transcript, and why "secret" ≠ private |
+| Gist | [A failing `npm test` transcript](https://gist.github.com/KevinMatamoros/e2485be71323bef1970840a684facbc6), and why "secret" ≠ private |
 
 The full run order is in **[WORKSHOP.md](WORKSHOP.md)**. The teaching material is in
 [`docs/`](docs) and [`CHEATSHEET.md`](CHEATSHEET.md).

@@ -185,6 +185,13 @@ git reset --hard origin/main
   git clone https://github.com/KevinMatamoros/checkout-kit.wiki.git
   ```
 
-- **Gist** — the linked gist holds a failing `npm test` transcript, the kind of thing you
-  paste into a ticket instead of cluttering it. Point out that a "secret" gist is
-  **unlisted, not private**: anyone with the URL reads it, no account needed.
+- **Gist** — [this gist](https://gist.github.com/KevinMatamoros/e2485be71323bef1970840a684facbc6) holds the failing `npm test` transcript from the revert
+  demo: the kind of thing you paste into a ticket instead of cluttering it. It is a
+  mini-repo — it has history and can be cloned:
+
+  ```bash
+  git clone https://gist.github.com/KevinMatamoros/e2485be71323bef1970840a684facbc6.git
+  ```
+
+  Point out that a "secret" gist is **unlisted, not private**: anyone with the URL reads
+  it, no account and no session needed.
