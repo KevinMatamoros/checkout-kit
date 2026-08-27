@@ -1,0 +1,4 @@
+# Reviewers assigned automatically by path. The last matching pattern wins.
+*                    @KevinMatamoros
+/src/money.js        @KevinMatamoros     # money maths: always review carefully
+/.github/workflows/  @KevinMatamoros

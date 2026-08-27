@@ -1,0 +1,14 @@
+# Configuration for "Generate release notes" — not a workflow.
+# Notes are grouped by the labels on the PRs merged since the previous tag.
+changelog:
+  categories:
+    - title: 🚀 Features
+      labels: [feature, enhancement]
+    - title: 🐛 Fixes
+      labels: [bug, fix]
+    - title: 💥 Breaking changes
+      labels: [breaking]
+    - title: 📦 Other changes
+      labels: ['*']
+  exclude:
+    labels: [chore, ci, dependencies]

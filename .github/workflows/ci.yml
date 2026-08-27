@@ -1,0 +1,32 @@
+# The quality gate. Runs on every PR and every push to main.
+# Make it binding with a ruleset: Settings -> Rules -> Require status checks to pass.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Cancel superseded runs on the same ref instead of paying for them.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['20', '22']          # one job per version, in parallel
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Syntax check
+        run: npm run lint
+
+      - name: Tests
+        run: npm test
