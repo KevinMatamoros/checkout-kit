@@ -33,13 +33,25 @@ Make the mistake live, so the fix means something:
 git switch main
 # break the order of operations: tax before the discount
 sed -i '' 's/const tax = applyRate(taxable, taxRate);/const tax = applyRate(sub, taxRate);/' src/cart.js
-npm test                      # 1 failing: "tax is charged on the discounted amount"
+npm test                      # 2 failing
 git commit -am "fix: charge tax on the full subtotal"
 
 npm test                      # still red — this is now in the history
 git revert --no-edit HEAD
 npm test                      # green again, and the record of both is intact
 ```
+
+Worth pausing on **which** two tests fail:
+
+```
+not ok - tax is charged on the discounted amount, not the subtotal
+not ok - checkout never returns a negative total
+```
+
+The first is the obvious one. The second is the interesting one: on a $3 order with
+a $5 coupon, the customer now pays $0.21 of tax on an order they got for free. One
+wrong operand, two different ways to be wrong — which is the argument for the test
+suite, not just for the revert.
 
 The point to land: `git log` now shows the mistake *and* its correction. That is
 what you want on a branch other people have already pulled.
