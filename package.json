@@ -1,0 +1,17 @@
+{
+  "name": "checkout-kit",
+  "version": "1.0.0",
+  "description": "A tiny, dependency-free checkout calculator. Cents in, cents out.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": { "checkout": "bin/checkout.js" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "lint": "node --check src/index.js && node --check bin/checkout.js",
+    "demo": "node bin/checkout.js --items 2x1250,1x399 --code SAVE10 --tax 0.07"
+  },
+  "files": ["src", "bin"],
+  "keywords": ["checkout", "cart", "pricing", "money"],
+  "license": "MIT"
+}
