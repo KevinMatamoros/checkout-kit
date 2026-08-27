@@ -38,7 +38,7 @@ jobs:
 
     steps:
       - name: Check out the repository with its full history
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           # Generated release notes walk the commits back to the previous tag.
           # The default shallow clone has only one commit, so the notes come out
