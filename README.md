@@ -18,9 +18,28 @@ npx checkout --items 2x1250,1x399 --code SAVE10 --tax 0.07
 ```
 
 > **This repo is the example for the *Git Beyond the Basics II* workshop.**
-> It is small enough to read in five minutes and real enough that every demo —
-> reverting a commit, squashing a branch, tagging a release, watching CI go
-> green — happens on code that actually does something. See [WORKSHOP.md](WORKSHOP.md).
+> Small enough to read in five minutes, real enough that every demo happens on code
+> that actually does something.
+
+### Workshop coverage
+
+| Topic | Where it lives here |
+|---|---|
+| `checkout` · `switch` · `restore` | [WORKSHOP.md § Stop 01](WORKSHOP.md#stop-01--undo) |
+| `reset` (soft / mixed / hard) | The `feature/loyalty-discount` branch — three throwaway commits to squash |
+| `revert` | A one-line break in `src/cart.js` that fails two tests, reverted live |
+| `reflog` | Recovering the pre-squash commit |
+| Merge strategies | The open pull request — three buttons, three histories |
+| `tag` | `npm version` + the annotated `v1.0.0` tag |
+| Releases | [`.github/workflows/release.yml`](.github/workflows/release.yml) + [`release.yml`](.github/release.yml) note categories |
+| GitHub Actions | [`ci.yml`](.github/workflows/ci.yml) — a Node 20/22 matrix, `concurrency`, `uses` vs `run` |
+| Workflow automations | [`labeler.yml`](.github/workflows/labeler.yml) · [`stale.yml`](.github/workflows/stale.yml) · [`dependabot.yml`](.github/dependabot.yml) · [`CODEOWNERS`](.github/CODEOWNERS) |
+| Secret scanning | Push protection, demoed against a key-shaped string |
+| Wiki | The [Wiki tab](../../wiki) — its own Git repository |
+| Gist | A linked `npm test` transcript, and why "secret" ≠ private |
+
+The full run order is in **[WORKSHOP.md](WORKSHOP.md)**. The teaching material is in
+[`docs/`](docs) and [`CHEATSHEET.md`](CHEATSHEET.md).
 
 ---
 

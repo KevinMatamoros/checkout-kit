@@ -1,0 +1,14 @@
+# Used by .github/workflows/labeler.yml — labels a PR by the paths it touches.
+# Those labels are what .github/release.yml groups the release notes by.
+feature:
+  - changed-files:
+      - any-glob-to-any-file: ['src/**']
+docs:
+  - changed-files:
+      - any-glob-to-any-file: ['**/*.md', 'docs/**']
+ci:
+  - changed-files:
+      - any-glob-to-any-file: ['.github/**']
+tests:
+  - changed-files:
+      - any-glob-to-any-file: ['test/**']

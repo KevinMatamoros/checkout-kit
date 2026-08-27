@@ -11,6 +11,22 @@ Every demo below runs on real code with real tests. Nothing is staged with empty
 
 ## Stop 01 · Undo
 
+### `switch` and `restore` — the two halves of `checkout`
+
+```bash
+git switch feature/loyalty-discount
+git switch -                       # straight back to main
+
+# `checkout` used to do both jobs; these two say what they mean
+git restore src/cart.js            # discard local edits
+git restore --staged src/cart.js   # unstage, keep the edit
+git restore --source=v1.0.0 src/cart.js   # this file, as of the v1.0.0 tag
+
+git switch --detach v1.0.0         # detached HEAD: "I am looking at the past"
+npm test                           # the tests at v1.0.0 still pass
+git switch -                       # and back
+```
+
 ### `reset --soft` — squash a messy branch
 
 `feature/loyalty-discount` deliberately carries three throwaway commits.
@@ -116,6 +132,12 @@ categories that grouped those notes.
 - [`.github/CODEOWNERS`](.github/CODEOWNERS) — note the second line: any PR touching
   `src/money.js` requests review automatically.
 - [`.github/dependabot.yml`](.github/dependabot.yml) — monthly PRs for the actions.
+- [`.github/workflows/labeler.yml`](.github/workflows/labeler.yml) — labels each PR by the
+  folders it touches. Show the open PR: it was labelled without anyone doing it. Those
+  labels are exactly what [`.github/release.yml`](.github/release.yml) groups the release
+  notes by, so the whole chain runs itself.
+- [`.github/workflows/stale.yml`](.github/workflows/stale.yml) — a `schedule: cron` job,
+  plus `workflow_dispatch` so you can press **Run workflow** live and watch it go.
 
 ### Secrets
 
@@ -141,7 +163,14 @@ git push          # push protection refuses it
 
 - **`/docs`** — this file and the README: they describe the code, so they change in the
   same PR as the code.
-- **Wiki** — where the workshop's room notes and FAQ would go: different rhythm, edited
-  by people who don't open PRs.
-- **Gist** — paste a failing `npm test` output to share it, and point out that a
-  "secret" gist is unlisted, not private.
+- **Wiki** — the repo's [Wiki tab](../../wiki) holds the release runbook and the FAQ:
+  different rhythm, edited by people who don't open pull requests. Show that it is its
+  own Git repository:
+
+  ```bash
+  git clone https://github.com/KevinMatamoros/checkout-kit.wiki.git
+  ```
+
+- **Gist** — the linked gist holds a failing `npm test` transcript, the kind of thing you
+  paste into a ticket instead of cluttering it. Point out that a "secret" gist is
+  **unlisted, not private**: anyone with the URL reads it, no account needed.
