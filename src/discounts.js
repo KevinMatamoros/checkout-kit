@@ -10,6 +10,7 @@ export const CODES = Object.freeze({
   SAVE10:   { kind: "percentage", rate: 0.10, label: "10% off" },
   SAVE25:   { kind: "percentage", rate: 0.25, label: "25% off" },
   WELCOME5: { kind: "fixed",      cents: 500, label: "$5.00 off your first order" },
+  LOYALTY15: { kind: "percentage", rate: 0.15 },
 });
 
 /** Look up a code, case-insensitively. Returns null when it does not exist. */
