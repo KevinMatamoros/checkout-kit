@@ -61,6 +61,6 @@ export function checkout({ items, code = null, taxRate = 0 } = {}) {
 }
 
 function coerceInteger(value) {
-  if (typeof value === "string" && /^-?\d+$/.test(value.trim())) return Number(value);
+  if (typeof value === "string" && /^-?\d+$/.test(value.trim())) return Number(value.trim());
   return value;
 }
