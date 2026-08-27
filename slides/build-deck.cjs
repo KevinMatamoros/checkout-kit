@@ -153,13 +153,7 @@ function bullets(s, x, y, w, h, items, size) {
     x: M, y: 5.15, w: 9.2, h: 0.4,
     fontFace: F_BODY, fontSize: 15, italic: true, color: TEALL, valign: "middle",
   }));
-  s.addNotes(
-    "Hands up: who here has run git reset --hard and felt that two-second silence right after?\n\n" +
-    "We're not doing a tour of Git commands today. We're following ONE change from the moment you write it " +
-    "to the moment it reaches production. Six stops on that route, and at every one there's a decision most " +
-    "teams make out of habit rather than judgment. That's what we're here to fix.\n\n" +
-    "Introduce yourself in 20 seconds. Set the contract: questions at the end — one long interruption eats a whole block."
-  );
+  s.addNotes("Levanten la mano: ¿quién ha hecho git reset --hard y ha sentido ese silencio de dos segundos justo después?\n\nHoy no vamos a hacer un tour de comandos de Git. Vamos a seguir UN cambio desde el momento en que lo escribes hasta que llega a producción. Seis paradas en esa ruta, y en cada una hay una decisión que la mayoría de los equipos toma por costumbre en vez de por criterio. Eso es lo que venimos a arreglar.\n\nPreséntate en 20 segundos. Establece el pacto: preguntas al final — una interrupción larga se come un bloque entero.");
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -229,13 +223,7 @@ function bullets(s, x, y, w, h, items, size) {
     fontFace: F_TITLE, fontSize: 18, valign: "middle", lineSpacingMultiple: 1.05,
   }));
 
-  s.addNotes(
-    "Six stops. Notice: only the first is Git. The other five are GitHub — that's the point of today.\n\n" +
-    "Most of us use GitHub as 'the place I push my code to.' It's actually the team's integration, versioning, " +
-    "automation and knowledge engine. What we'll look at is literally 30 lines of YAML and five checkboxes in Settings.\n\n" +
-    "ASK: How many have an Actions workflow running on your main repo today? And how many have ever opened the " +
-    "Settings tab? The gap between those two shows of hands is the justification for this workshop."
-  );
+  s.addNotes("Seis paradas. Y fíjense en algo: solo la primera es Git. Las otras cinco son GitHub, y ahí está el punto del taller.\n\nPorque casi todos usamos GitHub como \"el lugar donde subo el código\". GitHub es en realidad el motor de integración, versionado, automatización y conocimiento del equipo. Lo que vamos a ver son, literalmente, 30 líneas de YAML y cinco casillas en Settings.\n\nPREGUNTA: ¿cuántos tienen hoy un workflow de Actions corriendo en su repo principal? ¿Y cuántos han entrado alguna vez a la pestaña Settings? La diferencia entre las dos manos es la justificación del taller.");
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -304,13 +292,7 @@ function bullets(s, x, y, w, h, items, size) {
     fontFace: F_BODY, fontSize: 14.5, italic: true, color: TEAL, valign: "middle",
   }));
 
-  s.addNotes(
-    "Every undo command becomes obvious once you know which area it touches. Three areas and a pointer. That's Git.\n\n" +
-    "First useful news of the day: git checkout is broken by design. It did two completely different jobs — " +
-    "switching branches and restoring files — and that's the cause of half the Git confusion in the world. " +
-    "Since 2.23: switch for branches, restore for files.\n\n" +
-    "DEMO: git restore --staged vs git restore on the same file, showing git status in between."
-  );
+  s.addNotes("Todo comando de deshacer se vuelve obvio cuando sabes qué área toca. Tres áreas y un puntero. Eso es Git.\n\nPrimera noticia útil del día: git checkout está roto por diseño. Hacía dos trabajos completamente distintos —cambiar de rama y restaurar archivos— y esa es la causa de la mitad de la confusión de Git en el mundo. Desde 2.23: switch para ramas, restore para archivos.\n\nDEMO: git restore --staged contra git restore sobre el mismo archivo, mostrando git status entre medio.");
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -378,13 +360,7 @@ function bullets(s, x, y, w, h, items, size) {
     fontFace: F_BODY, fontSize: 13.5, italic: true, color: MUTED, valign: "middle",
   }));
 
-  s.addNotes(
-    "reset moves your branch pointer backwards. The only thing that changes between the modes is how far it drags " +
-    "the other two areas. Soft moves only the branch; mixed also clears staging; hard also overwrites your files.\n\n" +
-    "TYPE IT LIVE: git reset --soft HEAD~3, then git commit. You had three commits saying wip, wip 2 and 'it works now.' " +
-    "All three disappear, their changes stay staged, you write one decent commit. A squash without interactive rebase. Ten seconds.\n\n" +
-    "Warning: --hard is the only one that can genuinely lose work. The reflog saves commits, not a dirty working directory."
-  );
+  s.addNotes("reset mueve el puntero de tu rama hacia atrás. Lo único que cambia entre los modos es hasta dónde arrastra a las otras dos áreas. Soft mueve solo la rama; mixed además limpia el staging; hard además pisa tus archivos.\n\nESCRÍBELO EN VIVO: git reset --soft HEAD~3, y después git commit. Tenías tres commits que decían wip, wip 2 y \"ya sirve\". Los tres desaparecen, sus cambios quedan en el staging, y escribes un commit decente. Un squash sin tocar rebase interactivo. Diez segundos.\n\nAdvertencia: --hard es el único que puede perder trabajo de verdad. El reflog salva commits, no un working directory sucio.");
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -436,15 +412,7 @@ function bullets(s, x, y, w, h, items, size) {
     "-m 1 means “keep parent number 1” — and parent 1 of a merge commit is always the branch it was merged into.",
     { size: 12.5 });
 
-  s.addNotes(
-    "revert deletes nothing. It creates a new commit whose content is the inverse of the original. History stays " +
-    "intact — the mistake and its correction, both — and that's exactly why it's the only safe option on a shared branch.\n\n" +
-    "Someone's thinking: 'but the mistake stays there forever, it's ugly.' Yes. And that's what you want: a main that " +
-    "tells the truth. The alternative is rewriting history under the feet of eight people who already cloned it. " +
-    "That isn't tidying up — it's an incident.\n\n" +
-    "DEMO: git revert on the 'fix: bump timeout to 300s' commit in the sandbox.\n\n" +
-    "-m 1 is the most common interview question about revert."
-  );
+  s.addNotes("revert no borra nada. Crea un commit nuevo cuyo contenido es el inverso del original. La historia queda intacta —con el error y con su corrección— y por eso es la única opción segura en una rama compartida.\n\nAlguien va a pensar: \"pero entonces el error queda ahí para siempre, feo\". Sí. Y eso es exactamente lo que quieres: un main que cuenta la verdad. La alternativa es reescribir la historia bajo los pies de ocho personas que ya la clonaron, y eso no es limpieza: es un incidente.\n\nDEMO: git revert sobre el commit \"fix: bump timeout to 300s\" del sandbox.\n\n-m 1 conserva el padre número 1, que siempre es la rama a la que se fusionó. Es la pregunta de entrevista más común sobre revert.");
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -474,12 +442,7 @@ function bullets(s, x, y, w, h, items, size) {
     fontFace: F_BODY, fontSize: 13, italic: true, color: MUTED, valign: "top",
   }));
 
-  s.addNotes(
-    "The reflog records every move of HEAD over the last ninety days. Including commits that no longer belong to " +
-    "any branch and that git log will never show you.\n\n" +
-    "Keep this line: in Git, if it was ever committed, it's almost never lost. It's unreferenced, which is a very " +
-    "different thing."
-  );
+  s.addNotes("El reflog registra cada movimiento de HEAD de los últimos noventa días. Incluso de commits que ya no están en ninguna rama y que git log no te va a mostrar jamás.\n\nGuárdense esta frase y regálensela al próximo compañero en pánico: en Git, si alguna vez estuvo commiteado, casi nunca está perdido. Está desreferenciado, que es muy distinto.");
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -533,13 +496,7 @@ function bullets(s, x, y, w, h, items, size) {
       fontFace: F_BODY, fontSize: 13, color: FAINT, valign: "top", lineSpacingMultiple: 1.1,
     }));
 
-  s.addNotes(
-    "TIMER VISIBLE. Two minutes, not a second more. Walk the room.\n\n" +
-    "The mistake you'll see: reset --hard on step 2. Let it happen — it's the pedagogically perfect mistake.\n\n" +
-    "DEBRIEF (30s): 'Did anyone use reset in step 2? Hands up, no shame. Now imagine that branch was already on " +
-    "the remote and three people had it cloned.'\n\n" +
-    "THIS SLIDE IS YOUR BUFFER. If you're behind, do it yourself in 45 seconds, narrating out loud."
-  );
+  s.addNotes("CRONÓMETRO VISIBLE. Dos minutos, ni uno más. Circula por la sala.\n\nEl error que vas a ver: reset --hard en el paso 2. Déjalo pasar — es el error pedagógicamente perfecto.\n\nDEBRIEF (30 s): \"¿Alguien usó reset en el paso 2? Levanten la mano sin vergüenza. Ahora imaginen que esa rama ya estaba en el remoto y tres personas la tenían clonada.\"\n\nESTE SLIDE ES TU AMORTIGUADOR. Si vas atrasado, hazlo tú en 45 segundos narrando en voz alta.");
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -583,15 +540,7 @@ function bullets(s, x, y, w, h, items, size) {
     ["git merge --no-ff branch     # force the merge commit        git config --global merge.conflictstyle zdiff3", "c"],
   ], 12.5);
 
-  s.addNotes(
-    "GitHub gives you three buttons to close a PR, and most people press whichever is default without thinking. " +
-    "They're not cosmetic — they change what you can do afterwards.\n\n" +
-    "Merge commit keeps everything: fifteen commits plus a merge. Faithful, but main's log fills with 'wip' and 'fix the test.'\n" +
-    "Squash turns the whole PR into one commit. Main reads like a changelog, and reverting an entire feature is a single git revert.\n" +
-    "Rebase-merge replays every commit with no merge commit. Linear and granular, but it demands every commit be good.\n\n" +
-    "My recommendation, and I'll own it: product team with PRs living 1-3 days — squash.\n\n" +
-    "DEMO: open a real PR and expand the merge-button dropdown. Many people don't know it exists."
-  );
+  s.addNotes("GitHub te da tres botones para cerrar un PR, y la mayoría pulsa el que está por defecto sin pensarlo. No son estéticos: cambian lo que puedes hacer después.\n\nMerge commit conserva todo: los quince commits del PR más un commit de merge. Fiel, pero el log de main se llena de \"wip\" y \"arreglo el test\".\nSquash convierte todo el PR en un commit. Main se lee como un changelog, y revertir una feature completa es un solo git revert.\nRebase-merge replica cada commit sin commit de merge. Lineal y granular, pero exige que cada commit sea bueno.\n\nMi recomendación, y la asumo: equipo de producto con PRs de uno a tres días, squash.\n\nDEMO: abre un PR real y despliega el dropdown del botón de merge. Mucha gente no sabe que existe.");
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -632,10 +581,7 @@ function bullets(s, x, y, w, h, items, size) {
       fontFace: F_BODY, fontSize: 16, italic: true, color: TEAL, valign: "middle",
     }));
 
-  s.addNotes(
-    "The fix is two minutes in Settings: disable the buttons you didn't agree on.\n\n" +
-    "SHOW IT LIVE. It's literally three checkboxes; seeing it removes the excuse."
-  );
+  s.addNotes("El error de equipo más común de este bloque no es elegir mal la estrategia: es no elegirla. Cada quien pulsa un botón distinto, y a los seis meses main tiene las tres formas mezcladas y ya nadie puede leer el historial.\n\nLa solución son dos minutos en Settings: deshabilita los botones que no acordaron.\n\nMUÉSTRALO EN VIVO. Son literalmente tres checkboxes; verlo elimina la excusa.");
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -683,13 +629,7 @@ function bullets(s, x, y, w, h, items, size) {
     "Moving a published tag is the most antisocial operation in Git: whoever already fetched it keeps the old one and never finds out. If you got it wrong, ship v1.2.1. Tags are immutable by social contract.",
     { amber: true, size: 14 });
 
-  s.addNotes(
-    "Two kinds of tag. Lightweight is a pointer — you don't know who tagged it or when. Annotated is a real Git " +
-    "object with author, date, message, and it can be signed. For releases: always annotated. The -a is the difference.\n\n" +
-    "The number-one stumble in the whole ecosystem: git push does not push your tags. You tag, you push, you go get " +
-    "coffee, and the tag is still on your machine.\n\n" +
-    "SemVer in one sentence — don't linger, almost everyone knows it."
-  );
+  s.addNotes("Dos tipos de tag. El ligero es un puntero y nada más: no sabes quién etiquetó ni cuándo. El anotado es un objeto de Git con autor, fecha, mensaje, y se puede firmar. Para releases: siempre anotado. El -a es la diferencia.\n\nY el tropiezo número uno de todo el ecosistema: git push no sube tus tags. Etiquetas, pusheas, te vas por un café, y el tag sigue en tu máquina.\n\nSemVer en una frase, señalando el slide: MAJOR rompe, MINOR agrega, PATCH corrige. No te extiendas, casi todos lo saben.");
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -729,14 +669,7 @@ function bullets(s, x, y, w, h, items, size) {
     "The notes come from PR titles.\n\nIf you squash, the PR title IS the commit.\n\nSquash + decent titles + auto notes = nobody maintains a CHANGELOG.md by hand again.",
     { size: 15 });
 
-  s.addNotes(
-    "A Release is a tag plus presentation.\n\n" +
-    "The feature almost nobody uses and everybody should: Generate release notes. GitHub walks every PR merged " +
-    "since the previous tag and writes the notes for you.\n\n" +
-    "Notice how everything connects: the notes come from PR titles. If you squash, the PR title IS the commit.\n\n" +
-    "ASK: Who maintains a CHANGELOG.md by hand today? Those faces are your handoff.\n" +
-    "SHOW a real Release with generated notes."
-  );
+  s.addNotes("Un Release es un tag más presentación: notas, binarios adjuntos, marca de pre-release, y un feed que la gente puede seguir.\n\nY aquí la función que casi nadie usa y todos deberían: Generate release notes. GitHub recorre los PRs mergeados desde el tag anterior y arma las notas solo. Con .github/release.yml las agrupas por etiqueta.\n\nFíjense cómo se conecta todo: las notas salen de los títulos de los PRs. Si haces squash, el título del PR ES el commit.\n\nPREGUNTA: ¿quién mantiene un CHANGELOG.md a mano hoy? La cara de esas personas es tu mejor transición.");
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -806,13 +739,7 @@ function bullets(s, x, y, w, h, items, size) {
       fontFace: F_BODY, fontSize: 13, italic: true, color: TEAL, valign: "top", lineSpacingMultiple: 1.08,
     }));
 
-  s.addNotes(
-    "A workflow is a YAML file under .github/workflows/. Three levels, no more: the workflow, the jobs and the steps. " +
-    "Jobs run in parallel, each on its own clean VM. Steps run in sequence inside that VM.\n\n" +
-    "Two words and you can read any workflow in the world: uses is an action somebody already wrote, run is a shell command.\n\n" +
-    "Point physically at each level as you name it. Mention concurrency: cancel-in-progress — stop burning minutes on " +
-    "commits nobody will merge."
-  );
+  s.addNotes("Un workflow es un archivo YAML en .github/workflows/. Tres niveles, ni uno más: el workflow, los jobs y los steps. Los jobs corren en paralelo, cada uno en su propia VM limpia. Los steps corren en secuencia dentro de esa VM.\n\nDos palabras y ya sabes leer cualquier workflow del mundo: uses es una acción que alguien ya escribió, run es un comando de shell.\n\nSeñala físicamente cada nivel mientras lo nombras. Menciona concurrency con cancel-in-progress: deja de quemar minutos en commits que ya nadie va a mergear.");
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -863,12 +790,7 @@ function bullets(s, x, y, w, h, items, size) {
     "fetch-depth: 0 — the notes need the full history; checkout brings only the last commit.\n\ncontents: write — without it the token cannot create the release.",
     { size: 13 });
 
-  s.addNotes(
-    "Twelve lines. Read them: 'when a tag starting with v is pushed, create the release with auto-generated notes.'\n\n" +
-    "LIVE DEMO: push a tag and switch to the Actions tab. Watching it run on its own is the most memorable moment " +
-    "of the workshop. Have a spare tag ready in case the runner is slow.\n\n" +
-    "Then: and there's that word, secrets. That's where the real incidents happen."
-  );
+  s.addNotes("Doce líneas. Léelas: \"cuando se publique un tag que empiece con v, crea el release con notas automáticas\".\n\nEso significa que el proceso completo de release del equipo se reduce a dos comandos. Nadie entra a la interfaz. Nadie escribe notas. Nadie se olvida de adjuntar el binario. Y nadie puede hacerlo distinto la próxima vez.\n\nDEMO EN VIVO: empuja un tag y cambia a la pestaña Actions. Verlo correr solo es el momento más memorable del taller. Ten un tag de repuesto por si el runner tarda.\n\nDos detalles que cuestan media hora si no los dices: fetch-depth 0, porque las notas necesitan el historial completo; y permissions contents write, porque sin eso el token no puede crear el release.");
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -897,13 +819,7 @@ function bullets(s, x, y, w, h, items, size) {
     "Secrets are NOT exposed to workflows triggered by PRs from forks. That is deliberate.\n\nIf your CI for outside contributions “cannot find the secret”, the workflow design is wrong — not the secret.",
     { amber: true, size: 13 });
 
-  s.addNotes(
-    "Secrets are stored encrypted in Settings and read with ${{ secrets.NAME }}. GitHub masks them in the logs: " +
-    "if somebody echoes the token, the output shows asterisks. That's a net, not an excuse.\n\n" +
-    "GITHUB_TOKEN always exists, is minted when the job starts and dies when it ends. Don't create your own.\n\n" +
-    "One that saves an afternoon of debugging: secrets are not exposed to workflows triggered by PRs from forks. " +
-    "Deliberate, not a bug."
-  );
+  s.addNotes("Los secrets se guardan cifrados en Settings y se leen con la sintaxis de secrets. GitHub además los enmascara en los logs: si alguien hace echo del token, salen asteriscos. Es una red, no una excusa.\n\nGITHUB_TOKEN siempre existe, se crea al arrancar el job y muere al terminar. Ese no lo creas tú.\n\nY una que te ahorra una tarde de depuración: los secrets no llegan a workflows disparados por PRs desde forks. Es a propósito, no es un bug. Si tu CI de contribuciones externas \"no encuentra el secret\", el diseño del workflow está mal, no el secret.");
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -968,17 +884,7 @@ function bullets(s, x, y, w, h, items, size) {
       fontFace: F_BODY, fontSize: 14, italic: true, color: FAINT, valign: "top", lineSpacingMultiple: 1.1,
     }));
 
-  s.addNotes(
-    "PAUSE. SHIFT TONE. This is the most important thing in these 30 minutes.\n\n" +
-    "When a secret leaks, everyone's instinct is to run and delete the commit. That's wrong, and in that order " +
-    "it's dangerous.\n\n" +
-    "ROTATE FIRST. CLEAN UP AFTER. Why? Deleting the commit does not invalidate the token. The repo could have " +
-    "been cloned, forked, indexed by a bot, cached by GitHub's API. A secret that was ever exposed is compromised " +
-    "forever, even once the commit is gone from everywhere.\n\n" +
-    "If they take one operational line from today, make it that one. It has prevented more incidents than any Git command.\n\n" +
-    "Mention gitleaks / detect-secrets as a pre-commit hook. If you have a test repo, demo push protection blocking " +
-    "a push — use a fake key with a valid format."
-  );
+  s.addNotes("PAUSA. CAMBIA EL TONO. Esto es lo más importante de los 30 minutos.\n\nGitHub tiene dos capas. Push protection bloquea el git push en el momento, antes de que el secreto exista en el repo: reconoce patrones de proveedores conocidos. Secret scanning revisa lo que ya está, alerta en la pestaña Security, y con proveedores partner le avisa al proveedor para que revoque el token él mismo.\n\nCuando un secreto se filtra, la reacción instintiva de todo el mundo es correr a borrar el commit. Está mal, y en ese orden es peligroso.\n\nROTA PRIMERO. LIMPIA DESPUÉS. ¿Por qué? Porque borrar el commit NO invalida el token. El repo pudo estar clonado, forkeado, indexado por un bot, cacheado por la API. Un secreto que estuvo expuesto está comprometido para siempre.\n\nSi se llevan una sola frase operativa de hoy, que sea esa.\n\nMenciona gitleaks o detect-secrets como hook de pre-commit.");
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -1021,13 +927,7 @@ function bullets(s, x, y, w, h, items, size) {
     "A gist marked “secret” is NOT private. It does not appear in search or on your profile, but anyone with the URL opens it — no session, no account. Never credentials, customer data or database dumps.",
     { amber: true, size: 14 });
 
-  s.addNotes(
-    "A GitHub Wiki is an independent Git repository: git clone your repo URL with .wiki.git on the end. History and " +
-    "diffs, edited from your own editor.\n\n" +
-    "But it doesn't live with the code: not part of PRs, not reviewed alongside the change. Hence the rule: what " +
-    "describes the code goes in /docs; what's team context goes in the Wiki.\n\n" +
-    "The gist warning is not optional. A 'secret' gist is an unlisted link, that's all."
-  );
+  s.addNotes("Dato que sorprende a casi todos: la Wiki de GitHub es un repositorio Git independiente. Clonas la URL del repo con punto wiki punto git al final, y la editas desde tu editor con historial y diffs.\n\nPero no vive con el código: no entra en los PRs, no se revisa junto al cambio. Y de ahí sale la regla: lo que describe al código va en /docs, porque tiene que cambiar en el mismo PR. Lo que es contexto de equipo va en la Wiki. La señal de alarma: si tu Wiki documenta la API, ya está desactualizada.\n\nY Gist: un mini-repositorio para snippets. Tiene historial, se clona, se embebe. Sirve para pegar un log largo en un ticket sin ensuciarlo.\n\nCon una advertencia que NO es opcional: un gist marcado como secret NO es privado. Cualquiera con la URL lo abre, sin sesión y sin cuenta. Nunca credenciales, datos de clientes ni volcados de base de datos.");
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -1093,16 +993,7 @@ function bullets(s, x, y, w, h, items, size) {
       fontFace: F_BODY, fontSize: 14.5, italic: true, color: FAINT, valign: "top", lineSpacingMultiple: 1.12,
     }));
 
-  s.addNotes(
-    "Three lines and I'll let you go.\n\n" +
-    "One: private history gets rewritten, public history gets corrected by adding. Reset versus revert. The only " +
-    "Git rule you need to memorize.\n" +
-    "Two: one merge strategy, decided once and enforced in Settings. Not bureaucracy — taking away a decision the " +
-    "team shouldn't make on every PR.\n" +
-    "Three: if you do it twice by hand, it's a workflow.\n\n" +
-    "PAUSE. Everything we saw today is 30 lines of YAML and five checkboxes in Settings.\n\n" +
-    "Share the link/QR for the materials BEFORE opening Q&A — people start leaving."
-  );
+  s.addNotes("Tres frases y los dejo ir.\n\nUno: lo privado se reescribe, lo público se corrige agregando. Reset contra revert. Es la única regla de Git que necesitan memorizar.\nDos: una estrategia de merge, decidida una vez y forzada en Settings. No es burocracia; es quitarle al equipo una decisión que no debería tomar en cada PR.\nTres: si lo hacen dos veces a mano, es un workflow.\n\n(pausa)\n\nTodo lo que vimos hoy son 30 líneas de YAML y cinco casillas en Settings. La diferencia entre un equipo que pelea con Git y uno que no casi nunca es cuánto Git saben: es cuántas de esas decisiones dejaron escritas en vez de en la costumbre de cada quien.\n\nComparte el link del material ANTES de abrir Q&A — la gente se empieza a ir.");
 }
 
 pres.writeFile({ fileName: "Git-Beyond-the-Basics-II.pptx" }).then(() => {

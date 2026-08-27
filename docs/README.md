@@ -1,42 +1,53 @@
-# Documentation
+# Material del taller
 
-## Two editions of the same workshop
+> El código, el README y los workflows de este repositorio están en inglés.
+> **Esta carpeta está en español**, igual que las notas del orador dentro de los `.pptx`.
 
-Both cover the same eleven topics in 30 minutes. They differ in where the clock goes.
+## Dos ediciones del mismo taller
 
-| | Balanced | **Workflow-focused** |
+Las dos cubren los mismos once temas en 30 minutos. Cambia dónde se va el reloj.
+
+| | Balanceada | **Enfocada en workflows** |
 |---|---|---|
-| Script | [`slide-script.md`](slide-script.md) | **[`slide-script-workflows.md`](slide-script-workflows.md)** |
+| Guion | [`guion-diapositivas.md`](guion-diapositivas.md) | **[`guion-diapositivas-workflows.md`](guion-diapositivas-workflows.md)** |
 | Deck | [`../slides/Git-Beyond-the-Basics-II.pptx`](../slides) | **[`../slides/Git-Beyond-the-Basics-II-Workflows.pptx`](../slides)** |
-| Undo (reset/revert/reflog) | 8 min | 4 min |
-| Merge strategies | 4 min | 3 min — framed around making CI binding |
-| Tag and ship | 4 min | 3 min — the tag as a *trigger* |
-| **Actions and automation** | **8 min** | **13 min** |
-| Wiki and Gist | 2 min | 1 min |
+| Deshacer (reset/revert/reflog) | 8 min | 4 min |
+| Estrategias de fusión | 4 min | 3 min — desde volver el CI obligatorio |
+| Etiquetar y publicar | 4 min | 3 min — el tag como *disparador* |
+| **Actions y automatización** | **8 min** | **13 min** |
+| Wiki y Gist | 2 min | 1 min |
 
-Pick the workflow-focused edition when the room already knows `reset` and `revert` and
-the value is in what happens after a merge. Pick the balanced one for a mixed-seniority
-room, or when nobody has a CI pipeline yet.
+Elige la **enfocada en workflows** cuando la sala ya sabe `reset` y `revert` y el valor está
+en lo que pasa después de un merge. Elige la **balanceada** para una sala de seniority
+mezclada, o cuando nadie tiene todavía un pipeline de CI.
 
-## Everything else
+## Todo lo demás
 
-| File | What it is |
+| Archivo | Qué es |
 |---|---|
-| [`facilitator-guide.md`](facilitator-guide.md) | Study material: concepts, exact commands, common mistakes. Read this first if you are going to teach it. Its agenda follows the balanced edition. |
-| [`../CHEATSHEET.md`](../CHEATSHEET.md) | One page, for handing out. |
-| [`../WORKSHOP.md`](../WORKSHOP.md) | The demo runbook — every command, run against this repo. |
-| [`../.github/README.md`](../.github/README.md) | What every workflow does and how they chain. Central to the workflow-focused edition. |
+| [`guia-facilitador.md`](guia-facilitador.md) | Material de estudio: conceptos, comandos exactos, los errores que verás en tu equipo. Léela primero si vas a dictar el taller. Su agenda sigue la edición balanceada. |
+| [`../CHEATSHEET.md`](../CHEATSHEET.md) | Una página para repartir. *(En inglés — dime si la quieres traducida.)* |
+| [`../WORKSHOP.md`](../WORKSHOP.md) | El runbook de demos: cada comando, corrido contra este repo. *(En inglés.)* |
+| [`../.github/README.md`](../.github/README.md) | Qué hace cada workflow y cómo encadenan. Central en la edición de workflows. *(En inglés.)* |
+
+## Las diapositivas
+
+Los dos `.pptx` están en [`../slides/`](../slides) y **traen notas del orador en español en
+cada diapositiva**: la narración, qué demostrar y qué preguntarle a la sala. Abre el panel de
+notas antes de presentar.
+
+Los decks se generan, no se editan a mano — mira [`../slides/README.md`](../slides/README.md).
 
 ---
 
-## Why these are in `/docs` and not the Wiki
+## Por qué esto vive en `/docs` y no en la Wiki
 
-Stop 06 of the workshop, applied to itself:
+La parada 06 del taller, aplicada a sí misma:
 
-- **`/docs`** holds anything that describes the material and must change *with* it — an
-  edit to a deck and an edit to its script land in the same pull request.
-- **The [wiki](https://github.com/KevinMatamoros/checkout-kit/wiki)** holds the release
-  runbook, the incident postmortem, onboarding and the FAQ: different rhythm, edited by
-  people who do not open PRs.
-- **A [gist](https://gist.github.com/KevinMatamoros/e2485be71323bef1970840a684facbc6)**
-  is for something ephemeral you hand someone once.
+- **`/docs`** guarda lo que describe el material y tiene que cambiar *con* él: una edición al
+  deck y una a su guion caen en el mismo pull request.
+- **La [wiki](https://github.com/KevinMatamoros/checkout-kit/wiki)** guarda el runbook de
+  release, el postmortem del incidente, el onboarding y el FAQ: otro ritmo, editado por gente
+  que no abre PRs.
+- **Un [gist](https://gist.github.com/KevinMatamoros/e2485be71323bef1970840a684facbc6)** es
+  para algo efímero que le pasas a alguien una vez.

@@ -179,13 +179,7 @@ function chain(s, x, y, w, steps, onDark) {
   s.addText("Everything you see today runs live at github.com/KevinMatamoros/checkout-kit", sh({
     x: M, y: 5.2, w: 10.5, h: 0.4, fontFace: F_CODE, fontSize: 13, color: TEALL, valign: "middle",
   }));
-  s.addNotes(
-    "Hands up: who has an Actions workflow running on their main repo today? And who has ever opened the Settings tab?\n\n" +
-    "The gap between those two hands is this workshop.\n\n" +
-    "We're following one change from your editor to a published release. Along the way we'll see how much of it " +
-    "nobody should be doing by hand. Everything on these slides is running right now in a real repo you can clone.\n\n" +
-    "20 seconds on who you are. Questions at the end — in 30 minutes one interruption eats a block."
-  );
+  s.addNotes("Levanten la mano: ¿quién tiene hoy un workflow de Actions corriendo en su repo principal? (pausa) ¿Y quién ha abierto alguna vez la pestaña Settings de ese repo? (pausa)\n\nEsa diferencia entre las dos manos es este taller.\n\nVamos a seguir un solo cambio desde tu editor hasta un release publicado. En el camino quiero que vayan notando cuánto de esto no debería estar haciéndolo una persona. Todo lo que van a ver está corriendo ahora mismo en un repositorio real que pueden clonar.\n\n20 segundos para presentarte. Establece el pacto: preguntas al final — en 30 minutos una interrupción larga se come un bloque entero.");
 }
 
 /* ═══ 2 · THE MAP ═══ */
@@ -246,14 +240,7 @@ function chain(s, x, y, w, steps, onDark) {
   s.addText("Private history you rewrite  ·  public history you correct by adding  ·  repetitive work you automate", sh({
     x: M, y: 6.35, w: CW, h: 0.4, fontFace: F_BODY, fontSize: 14, italic: true, color: TEALL, valign: "middle",
   }));
-  s.addNotes(
-    "Six stops. Notice the labels: four of them say BY HAND and two say AUTOMATIC — and by the end of today three " +
-    "of the manual ones will have shrunk.\n\n" +
-    "Undo, merge and tag are the on-ramp. You need clean history and honest tags before automation is worth anything. " +
-    "But the payoff is stops 04 and 05, and that's where half our time goes.\n\n" +
-    "One rule to hold on to all the way through: private history you rewrite, public history you correct by adding, " +
-    "and repetitive work you don't correct at all — you automate it."
-  );
+  s.addNotes("Seis paradas. Fíjense en las etiquetas: cuatro dicen A MANO y dos dicen AUTOMÁTICO — y al terminar el día tres de las manuales van a haber encogido.\n\nDeshacer, fusionar y etiquetar son la rampa de entrada. Necesitas historia limpia y tags honestos antes de que automatizar valga algo. Pero el premio está en las paradas 04 y 05, y ahí es donde se va la mitad del tiempo.\n\nUna regla para sostener todo el taller: lo privado se reescribe, lo público se corrige agregando, y lo repetitivo no se corrige — se automatiza.");
 }
 
 /* ═══ 3 · RESET ═══ */
@@ -297,13 +284,7 @@ function chain(s, x, y, w, steps, onDark) {
   s.addText("Live on the feature/loyalty-discount branch — three real wip commits, and the tests already pass.", sh({
     x: M, y: 6.1, w: CW, h: 0.4, fontFace: F_BODY, fontSize: 13.5, italic: true, color: MUTED, valign: "middle",
   }));
-  s.addNotes(
-    "reset moves your branch pointer backwards. Soft moves only the branch; mixed also clears staging; hard also " +
-    "overwrites your files.\n\n" +
-    "TYPE IT LIVE on feature/loyalty-discount. Three commits saying wip, wip 2 forgot the label, ok now. The code " +
-    "is fine — the tests pass. The HISTORY is the problem. reset --soft, one commit, ten seconds.\n\n" +
-    "ASK: who had used --soft before? Usually very few hands."
-  );
+  s.addNotes("reset mueve el puntero de tu rama hacia atrás. Soft mueve solo la rama; mixed además limpia el staging; hard además pisa tus archivos.\n\nESCRÍBELO EN VIVO en feature/loyalty-discount. Tres commits que dicen wip, wip 2 forgot the label, ok now. El código está bien — los tests pasan. El problema es la HISTORIA. reset --soft, un commit, diez segundos.\n\nPREGUNTA: ¿quién había usado --soft antes? Normalmente se levantan muy pocas manos, y es el mejor regalo que das en este bloque.");
 }
 
 /* ═══ 4 · REVERT + REFLOG ═══ */
@@ -348,14 +329,7 @@ function chain(s, x, y, w, steps, onDark) {
   card(s, M, 5.5, CW, 1.05, "THE ONLY GIT RULE WORTH MEMORIZING",
     "If it was ever committed, it is almost never lost — it is unreferenced, which is a very different thing.",
     { size: 15 });
-  s.addNotes(
-    "revert deletes nothing. History keeps the mistake AND its correction — which is exactly why it's the only safe " +
-    "option on a shared branch.\n\n" +
-    "Someone will think: the mistake stays there forever, ugly. Yes. That's a main that tells the truth. The " +
-    "alternative is rewriting history under the feet of eight people who cloned it — that's not tidying, it's an incident.\n\n" +
-    "DEMO: break the tax line in src/cart.js, commit, watch two tests fail, revert.\n\n" +
-    "-m 1 keeps parent 1, which is always the branch it was merged into. Most common interview question about revert."
-  );
+  s.addNotes("DEMO: rompe la línea del impuesto en src/cart.js, commitea, corre los tests, y revierte.\n\nDos tests se ponen rojos, y el segundo es el interesante: en una orden totalmente descontada el cliente termina pagando impuesto sobre algo que le salió gratis. Un operando mal, dos formas distintas de estar mal.\n\nrevert no borra nada. La historia conserva el error Y su corrección — que es exactamente por qué es la única opción segura en una rama que otros ya bajaron.\n\nAlguien va a pensar: entonces el error queda ahí para siempre, feo. Sí. Eso es un main que dice la verdad. La alternativa es reescribir historia bajo los pies de ocho personas que ya la clonaron, y eso no es limpiar: es un incidente.\n\n-m 1 conserva el padre número 1, que en un merge commit siempre es la rama a la que se fusionó.");
 }
 
 /* ═══ 5 · MERGE + CI AS A GATE ═══ */
@@ -396,15 +370,7 @@ function chain(s, x, y, w, steps, onDark) {
     s.addText(where, sh({ x: M + 0.62, y, w: 3.9, h: 0.54, fontFace: F_CODE, fontSize: 11.5, color: MUTED, valign: "middle" }));
     s.addText(what, sh({ x: M + 4.6, y, w: CW - 4.85, h: 0.54, fontFace: F_BODY, fontSize: 14, color: INK, valign: "middle" }));
   });
-  s.addNotes(
-    "Three buttons, and most people press whatever is default. They change what you can do afterwards.\n\n" +
-    "My recommendation, and I'll own it: product team with PRs living 1-3 days — squash. Main reads like a " +
-    "changelog and reverting a whole feature is one git revert.\n\n" +
-    "But the line that matters for today is the second checkbox. Your CI can be perfect and still be decoration: " +
-    "until you Require status checks to pass, anyone can merge red. That one ruleset is what turns a workflow from " +
-    "a report into a gate.\n\n" +
-    "SHOW IT LIVE — it's three checkboxes."
-  );
+  s.addNotes("Tres botones, y la mayoría pulsa el que viene por defecto sin pensarlo. Cambian lo que puedes hacer después.\n\nMi recomendación, y la asumo: equipo de producto con PRs de uno a tres días, squash. Main se lee como un changelog y revertir un feature completo es un solo git revert.\n\nPero la línea que importa hoy es el segundo checkbox. TU CI PUEDE SER PERFECTO Y SEGUIR SIENDO DECORACIÓN. Hasta que actives \"Require status checks to pass\", cualquiera puede mergear en rojo. Ese ruleset es lo que convierte un workflow de reporte en compuerta.\n\nMUÉSTRALO EN VIVO — son tres checkboxes.");
 }
 
 /* ═══ 6 · TAG → RELEASE ═══ */
@@ -444,13 +410,7 @@ function chain(s, x, y, w, steps, onDark) {
   card(s, M, 5.4, CW, 1.15, "CAREFUL",
     "Never move a published tag. Whoever already fetched it keeps the old one and never finds out. If you got it wrong, ship v1.2.1 — tags are immutable by social contract, not by enforcement.",
     { amber: true, size: 13.5 });
-  s.addNotes(
-    "Reframe the tag: it isn't bookkeeping, it's the trigger. Pushing it is the event that starts everything else.\n\n" +
-    "npm version instead of git tag, because it bumps package.json and tags together — which is what lets the " +
-    "release workflow assert the two agree. If you tag by hand they drift, and then your release says 1.2.0 while " +
-    "the package says 1.1.0.\n\n" +
-    "And: git push does not push tags. You tag, you push, you go get coffee, and the tag is still on your laptop."
-  );
+  s.addNotes("Reencuadra el tag: no es papeleo, es el EVENTO que arranca el release.\n\nPor eso usamos npm version y no git tag a mano: bumpea package.json y etiqueta en un solo paso, así los dos no se pueden desincronizar. Eso es justo lo que le permite al workflow verificar que coinciden. Si etiquetas a mano se desfasan, y entonces tu release dice 1.2.0 mientras el paquete dice 1.1.0.\n\nY el tropiezo clásico: git push no sube tus tags. Etiquetas, pusheas, te vas por un café, y el tag sigue en tu laptop.");
 }
 
 /* ═══ 7 · ANATOMY ═══ */
@@ -499,14 +459,7 @@ function chain(s, x, y, w, steps, onDark) {
   s.addText("The matrix here produces TWO jobs — Node 20 and Node 22 — on two separate machines at the same time.", sh({
     x: M, y: 6.15, w: cwL, h: 0.55, fontFace: F_BODY, fontSize: 13, italic: true, color: TEAL, valign: "top", lineSpacingMultiple: 1.06,
   }));
-  s.addNotes(
-    "Three levels, no more. Workflow, jobs, steps. Jobs run in parallel on their own clean VMs and cannot see each " +
-    "other's filesystem. Steps run in sequence inside one VM and share it.\n\n" +
-    "Two words and you can read any workflow in the world: uses is an action somebody already wrote, run is a shell " +
-    "command. Everything else is configuration.\n\n" +
-    "Point physically at each level as you name it. Then the matrix: those two lines produce two jobs. Open the " +
-    "Actions tab on checkout-kit and you can see both boxes running side by side."
-  );
+  s.addNotes("Tres niveles, ni uno más: workflow, jobs, steps. Los jobs corren en paralelo, cada uno en su propia máquina virtual limpia, y no ven el sistema de archivos del otro. Los steps corren en secuencia dentro de una misma máquina y la comparten.\n\nDos palabras y ya puedes leer cualquier workflow del mundo: uses es una acción que alguien ya escribió, run es un comando de shell. Todo lo demás es configuración.\n\nSeñala físicamente cada nivel mientras lo nombras. Después la matriz: esas dos líneas producen dos jobs. Abre la pestaña Actions de checkout-kit y se ven las dos cajas corriendo lado a lado.");
 }
 
 /* ═══ 8 · TRIGGERS ═══ */
@@ -542,13 +495,7 @@ function chain(s, x, y, w, steps, onDark) {
   card(s, M + (CW - 0.4)/2 + 0.4, 5.05, (CW - 0.4)/2, 1.45, "A CRON GOTCHA",
     "Scheduled workflows run on the DEFAULT BRANCH only, and GitHub queues them under load. 06:00 means “at or after 06:00”.",
     { amber: true, size: 13 });
-  s.addNotes(
-    "Choosing the trigger IS the design decision — the rest of the file is plumbing.\n\n" +
-    "Count them on your fingers. pull_request is the gate. push to main confirms main is green. push of a tag is " +
-    "the release. cron is the work everyone forgets. And workflow_dispatch is a button.\n\n" +
-    "workflow_dispatch is the most underrated thing in Actions. Every team has a script that only one person knows " +
-    "how to run. Put it behind a dispatch trigger and it becomes an auditable button with a log of who ran it."
-  );
+  s.addNotes("Elegir el trigger ES la decisión de diseño. El resto del archivo es plomería.\n\nCuéntalos con los dedos. pull_request es la compuerta de calidad. push a main confirma que main quedó verde. push de un tag es el release. cron es el trabajo que todos olvidan. Y workflow_dispatch es un botón.\n\nworkflow_dispatch es lo más infravalorado de Actions. Todo equipo tiene un script que solo una persona sabe correr. Ponlo detrás de un dispatch y se vuelve un botón auditable, con registro de quién lo pulsó y qué pasó.");
 }
 
 /* ═══ 9 · READING A RUN ═══ */
@@ -585,15 +532,7 @@ function chain(s, x, y, w, steps, onDark) {
     "The summary is the right place to record what a guardrail was actually checking",
     "You are documenting the automation where people meet it — not in a file they will not open",
   ], 13.5);
-  s.addNotes(
-    "This is the slide most Actions talks skip, and it's the one that decides whether your team adopts any of this.\n\n" +
-    "The Actions tab is where they'll meet your workflow. If every step is titled with a raw shell command and the " +
-    "run is called 'Release', nobody learns anything from it.\n\n" +
-    "Name every step. Use run-name so the runs list is readable. And write a job summary — it's just markdown " +
-    "appended to $GITHUB_STEP_SUMMARY, and it renders at the top of the run page.\n\n" +
-    "DEMO: open any run in checkout-kit. Every step is named, and the summary explains the trigger, the ref, the " +
-    "Node version and what each guardrail was for."
-  );
+  s.addNotes("Este es el slide que casi todas las charlas de Actions se saltan, y es el que decide si tu equipo adopta algo de esto.\n\nLa pestaña Actions es donde tu equipo se va a encontrar con tu workflow. Si cada paso se titula con un comando de shell crudo y la corrida se llama \"Release\", nadie aprende nada de ahí: solo ve rojo o verde.\n\nNombra cada paso. Usa run-name para que la lista de corridas se pueda leer. Y escribe un job summary: es markdown que agregas a $GITHUB_STEP_SUMMARY, y se renderiza arriba de la página del run.\n\nDEMO: abre cualquier run en checkout-kit. Cada paso tiene nombre, y el resumen explica el trigger, la ref, la versión de Node y para qué servía cada guardarraíl.");
 }
 
 /* ═══ 10 · THE CHAIN  (the centrepiece) ═══ */
@@ -633,15 +572,7 @@ function chain(s, x, y, w, steps, onDark) {
     s.addText(f, sh({ x: M, y, w: 4.6, h: 0.36, fontFace: F_CODE, fontSize: 12, color: TEALL, valign: "middle" }));
     s.addText(d, sh({ x: M + 4.75, y, w: CW - 4.75, h: 0.36, fontFace: F_BODY, fontSize: 13, color: FAINT, valign: "middle" }));
   });
-  s.addNotes(
-    "THIS IS THE SLIDE. If they remember one thing, make it this.\n\n" +
-    "Four small config files that hand off to each other. Open a PR touching src/ — the labeler tags it 'feature'. " +
-    "You squash-merge, so the PR title becomes the commit message. You push a tag. The release workflow reads every " +
-    "PR merged since the last tag, groups them by label, and publishes the notes.\n\n" +
-    "Nobody wrote a changelog. Nobody remembered to. That's what 'automate the repetitive' actually looks like — " +
-    "not one clever workflow, but small pieces that compose.\n\n" +
-    "Show the four files, then show the actual v1.0.0 release built by exactly this."
-  );
+  s.addNotes("ESTE ES EL SLIDE. Si se llevan una sola cosa del taller, que sea esta.\n\nCuatro archivos de configuración pequeños que se pasan la posta. Abres un PR que toca src/ — el labeler lo etiqueta \"feature\". Haces squash-merge, así el título del PR se vuelve el mensaje del commit. Empujas un tag. El workflow de release lee todos los PRs mergeados desde el último tag, los agrupa por etiqueta y publica las notas.\n\n(pausa)\n\nNadie escribió un changelog. Nadie se acordó de hacerlo.\n\nAsí se ve automatizar lo repetitivo de verdad. No un workflow brillante: piezas pequeñas que componen.\n\nMuestra los cuatro archivos, y después el release v1.0.0 real construido exactamente por esto.");
 }
 
 /* ═══ 11 · RELEASE.YML WALKTHROUGH ═══ */
@@ -686,15 +617,7 @@ function chain(s, x, y, w, steps, onDark) {
     s.addText(body, sh({ x: xR + 0.2, y: y + 0.42, w: wR - 0.4, h: 0.58,
       fontFace: F_BODY, fontSize: 12, color: INK, valign: "top", lineSpacingMultiple: 1.04 }));
   });
-  s.addNotes(
-    "Twelve meaningful lines, and two of them are pure hard-won knowledge.\n\n" +
-    "fetch-depth: 0 — checkout brings one commit by default. Generated notes need to walk back to the previous " +
-    "tag. Leave it out and your release notes are empty and you have no idea why.\n\n" +
-    "contents: write — without it the token is read-only and gh release create fails. And declaring permissions " +
-    "explicitly is good practice anyway: grant only what you use.\n\n" +
-    "The two guardrails are the interesting design point: tests must pass, and the tag must match package.json. " +
-    "Those checks live in the workflow, not in a runbook nobody reads at 6pm on a Friday."
-  );
+  s.addNotes("Doce líneas con contenido, y dos de ellas son puro conocimiento que se paga caro.\n\nfetch-depth: 0 — checkout trae un solo commit por defecto. Las notas generadas necesitan caminar hacia atrás hasta el tag anterior. Sin eso tus notas salen vacías y no tienes idea de por qué. Es la razón número uno de notas de release en blanco.\n\ncontents: write — sin eso el token es de solo lectura y gh release create falla. Y declarar permissions explícitamente es buena práctica igual: otorga solo lo que usas.\n\nLos dos guardarraíles son el punto de diseño: los tests deben pasar, y el tag debe coincidir con package.json. Esos chequeos viven en el workflow, no en un runbook que nadie lee a las seis de la tarde de un viernes.");
 }
 
 /* ═══ 12 · LIVE DEMO ═══ */
@@ -727,14 +650,7 @@ function chain(s, x, y, w, steps, onDark) {
     fontFace: F_CODE, fontSize: 10, bold: true, charSpacing: 1.2, color: AMBERL }));
   s.addText("Have the previous release open in a second tab. Never let a queued runner eat your last five minutes.",
     sh({ x: M + 8.8, y: 3.16, w: CW - 9.0, h: 1.1, fontFace: F_BODY, fontSize: 12.5, color: FAINT, valign: "top", lineSpacingMultiple: 1.08 }));
-  s.addNotes(
-    "This is the memorable moment of the workshop. Do it live.\n\n" +
-    "Two commands, then switch to the Actions tab and STOP TALKING. Let them watch it start by itself.\n\n" +
-    "Narrate only the beats: the workflow started on its own, the tests are running, the tag is being checked " +
-    "against package.json, and — there's the release, with notes nobody wrote.\n\n" +
-    "SAFETY NET: have the v1.0.0 release open in another tab. If the runner queues, switch to it rather than " +
-    "watching a spinner. Never let GitHub's queue eat your last five minutes."
-  );
+  s.addNotes("Este es el momento memorable del taller. Hazlo en vivo.\n\nDos comandos, cambias a la pestaña Actions y TE CALLAS. Deja que lo vean arrancar solo.\n\nNarra solo los hitos: arrancó por su cuenta, están corriendo los tests, está verificando el tag contra package.json, y — ahí está el release, con notas que nadie escribió.\n\nRED DE SEGURIDAD: ten el release v1.0.0 abierto en otra pestaña. Si el runner se encola, cámbiate a ella en vez de quedarte mirando un spinner. Nunca dejes que la cola de GitHub se coma tus últimos cinco minutos.");
 }
 
 /* ═══ 13 · SECRETS ═══ */
@@ -760,13 +676,7 @@ function chain(s, x, y, w, steps, onDark) {
   card(s, M + colw + 0.5, 3.7, colw, 2.0, "THE ONE THAT COSTS AN AFTERNOON",
     "Secrets are NOT exposed to workflows triggered by pull requests from forks. That is deliberate — otherwise anyone could open a PR that prints your tokens.\n\nIf a fork's CI “cannot find the secret”, the workflow design has to change. Not the secret.",
     { amber: true, size: 12.5 });
-  s.addNotes(
-    "Secrets are encrypted in Settings and read with ${{ secrets.NAME }}. GitHub masks them in logs — echo the " +
-    "token and you get asterisks. That's a net, not an excuse.\n\n" +
-    "GITHUB_TOKEN is the interesting one: it always exists, it's minted when the job starts and destroyed when it " +
-    "ends. checkout-kit ships a full release pipeline with zero stored secrets.\n\n" +
-    "And the fork rule. Every team hits this once: CI on outside contributions can't see secrets, on purpose."
-  );
+  s.addNotes("Los secrets se guardan cifrados en Settings y se leen con la sintaxis de secrets. GitHub además los enmascara en los logs: si alguien hace echo del token, en la salida salen asteriscos. Es una red, no una excusa.\n\nGITHUB_TOKEN es el interesante: siempre existe, se crea al arrancar el job y se destruye al terminar. checkout-kit tiene un pipeline de release completo con CERO secretos guardados.\n\nY la regla de los forks, con la que todo equipo choca una vez: el CI de contribuciones externas no ve los secrets, a propósito. Si tu workflow \"no encuentra el secret\" en un PR desde un fork, el diseño está mal, no el secret.");
 }
 
 /* ═══ 14 · SECRET SCANNING ═══ */
@@ -817,16 +727,7 @@ function chain(s, x, y, w, steps, onDark) {
   s.addText("Deleting the commit does not invalidate the token. Assume it was cloned, forked, cached or indexed.", sh({
     x: M, y: 6.72, w: CW, h: 0.4, fontFace: F_BODY, fontSize: 13, italic: true, color: FAINT, valign: "middle",
   }));
-  s.addNotes(
-    "PAUSE. SHIFT TONE. This is the most important thing in the 30 minutes.\n\n" +
-    "Tell the story: this repo's own first push was rejected. The blocked string was the example inside our own " +
-    "secret-scanning demo instructions. The tool fired on the teaching material. Nothing leaked — the commits never " +
-    "reached GitHub.\n\n" +
-    "The decision that mattered: the rejection offers a URL that unblocks the push. We didn't use it. The history " +
-    "had never been pushed, so it was private, so we rewrote it. That's Stop 01's rule applied under pressure.\n\n" +
-    "And then the rule that saves incidents: ROTATE FIRST, CLEAN UP AFTER. Deleting the commit does not invalidate " +
-    "the token. The full postmortem is in the repo's wiki."
-  );
+  s.addNotes("PAUSA. CAMBIA EL TONO. Esto es lo más importante de los 30 minutos.\n\nCuenta la historia: el primer push de este repo fue rechazado. El contenido bloqueado era el string de ejemplo dentro de nuestras propias instrucciones de la demo de secret scanning. La herramienta se disparó con el material escrito para enseñarla. Nada se filtró — los commits nunca llegaron a GitHub.\n\nY aquí la decisión que importó: el mensaje de rechazo ofrece una URL que desbloquea el push. No la usamos. La historia nunca se había empujado a ningún lado, así que era privada, así que la reescribimos. Esa es la regla del primer bloque, aplicada bajo presión.\n\nDespués la frase que salva incidentes: ROTA PRIMERO, LIMPIA DESPUÉS. Borrar el commit no invalida el token. Asume que fue clonado, forkeado, cacheado o indexado por un bot.\n\nEl postmortem completo está en la wiki del repo.");
 }
 
 /* ═══ 15 · AUTOMATIONS TOMORROW ═══ */
@@ -856,14 +757,7 @@ function chain(s, x, y, w, steps, onDark) {
   s.addText("And one setting: Rules → Ruleset → Require status checks to pass. That is what turns your CI from a report into a gate.", sh({
     x: M, y: 6.35, w: CW, h: 0.45, fontFace: F_BODY, fontSize: 14.5, italic: true, color: TEAL, valign: "middle",
   }));
-  s.addNotes(
-    "None of these need you to write YAML from scratch.\n\n" +
-    "Dependabot is one config file. It opened four PRs on checkout-kit within a minute of the repo going public — " +
-    "and they're major version bumps, so they're a good excuse to talk about reviewing what a bot proposes.\n\n" +
-    "CODEOWNERS is one file with path patterns. Look at the src/money.js line: money maths always gets a second " +
-    "reviewer, and nobody has to remember to ask.\n\n" +
-    "Close on the ruleset. Everything today is optional until Require status checks is on."
-  );
+  s.addNotes("Ninguna de estas necesita que escribas YAML desde cero.\n\nDependabot es un solo archivo de configuración. Abrió cuatro PRs en checkout-kit en menos de un minuto de que el repo se hizo público — y son bumps de versión mayor, así que son una buena excusa para hablar de revisar lo que un bot propone en vez de mergear a ciegas.\n\nCODEOWNERS es un archivo con patrones de ruta. Miren la línea de src/money.js: la matemática de dinero siempre lleva un segundo revisor, y nadie tiene que acordarse de pedirlo.\n\nCierra el bloque con el ruleset. Todo lo que vimos hoy es opcional hasta que \"Require status checks to pass\" esté activo.");
 }
 
 /* ═══ 16 · WIKI / DOCS / GIST ═══ */
@@ -895,13 +789,7 @@ function chain(s, x, y, w, steps, onDark) {
   card(s, M, 5.3, CW, 1.2, "AND THE MISCONCEPTION WORTH SAYING OUT LOUD",
     "A gist marked “secret” is not private. It is unlisted — anyone with the URL opens it, no account and no session. Never credentials, customer data or database dumps.",
     { amber: true, size: 13.5 });
-  s.addNotes(
-    "Fast — one minute. A wiki is its own Git repo: clone the repo URL with .wiki.git on the end.\n\n" +
-    "The rule: what describes the code goes in /docs so it's reviewed in the same PR. Process and context go in the " +
-    "wiki. Applied to today: the workflow index lives with the workflows; the release runbook and the incident " +
-    "postmortem live in the wiki.\n\n" +
-    "Then the gist warning, which is not optional. 'Secret' means unlisted, not private."
-  );
+  s.addNotes("Rápido, un minuto. Una wiki de GitHub es su propio repositorio git: clonas la URL del repo con punto wiki punto git al final.\n\nLa regla: lo que describe el código va en /docs, para que se revise en el mismo PR. El proceso y el contexto van en la wiki. Aplicado a hoy: el índice de workflows vive junto a los workflows; el runbook de release y el postmortem del incidente viven en la wiki.\n\nY después la advertencia del gist, que no es opcional: \"secret\" quiere decir no listado, no privado. Cualquiera con la URL lo abre, sin cuenta y sin sesión.");
 }
 
 /* ═══ 17 · CLOSE ═══ */
@@ -948,15 +836,7 @@ function chain(s, x, y, w, steps, onDark) {
   s.addText("Everything today runs at  github.com/KevinMatamoros/checkout-kit  —  clone it, break it, read the Actions tab.", sh({
     x: M, y: 6.15, w: CW, h: 0.45, fontFace: F_CODE, fontSize: 13.5, color: TEALL, valign: "middle",
   }));
-  s.addNotes(
-    "Three lines and I'll let you go.\n\n" +
-    "One: private history you rewrite, public history you correct by adding.\n" +
-    "Two: a workflow is only a gate once the ruleset says so. Everything else is a report.\n" +
-    "Three: if you do it twice by hand, it's a workflow.\n\n" +
-    "PAUSE. The thing I'd want you to leave with isn't any single workflow. It's that four small config files, none " +
-    "of them clever, chained together into a release that documents itself. That's the whole trick.\n\n" +
-    "Share the repo link BEFORE opening Q&A — people start leaving."
-  );
+  s.addNotes("Tres frases y los dejo ir.\n\nUno: lo privado se reescribe, lo público se corrige agregando.\nDos: un workflow solo es una compuerta cuando el ruleset lo dice. Todo lo demás es un reporte.\nTres: si lo haces dos veces a mano, es un workflow.\n\n(pausa)\n\nLo que me gustaría que se lleven no es ningún workflow en particular. Es que cuatro archivos de configuración pequeños, ninguno de ellos brillante, encadenados producen un release que se documenta solo. Ese es todo el truco.\n\nComparte el link del repo ANTES de abrir Q&A — la gente se empieza a ir.");
 }
 
 pres.writeFile({ fileName: "Git-Beyond-the-Basics-II-Workflows.pptx" }).then(() => {
