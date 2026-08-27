@@ -33,13 +33,14 @@ npx checkout --items 2x1250,1x399 --code SAVE10 --tax 0.07
 | `tag` | `npm version` + the annotated `v1.0.0` tag |
 | Releases | [`.github/workflows/release.yml`](.github/workflows/release.yml) + [`release.yml`](.github/release.yml) note categories |
 | GitHub Actions | [`ci.yml`](.github/workflows/ci.yml) — a Node 20/22 matrix, `concurrency`, `uses` vs `run` |
-| Workflow automations | [`labeler.yml`](.github/workflows/labeler.yml) · [`stale.yml`](.github/workflows/stale.yml) · [`dependabot.yml`](.github/dependabot.yml) · [`CODEOWNERS`](.github/CODEOWNERS) |
+| Workflow automations | [`labeler.yml`](.github/workflows/labeler.yml) · [`stale.yml`](.github/workflows/stale.yml) · [`dependabot.yml`](.github/dependabot.yml) · [`CODEOWNERS`](.github/CODEOWNERS) — all indexed in [`.github/README.md`](.github/README.md) |
 | Secret scanning | Push protection, demoed against a key-shaped string |
 | Wiki | The [Wiki tab](../../wiki) — its own Git repository |
 | Gist | [A failing `npm test` transcript](https://gist.github.com/KevinMatamoros/e2485be71323bef1970840a684facbc6), and why "secret" ≠ private |
 
-The full run order is in **[WORKSHOP.md](WORKSHOP.md)**. The teaching material is in
-[`docs/`](docs) and [`CHEATSHEET.md`](CHEATSHEET.md).
+The full run order is in **[WORKSHOP.md](WORKSHOP.md)**. What every workflow does, and
+how they chain together, is in **[`.github/README.md`](.github/README.md)**. The teaching
+material is in [`docs/`](docs) and [`CHEATSHEET.md`](CHEATSHEET.md).
 
 ---
 

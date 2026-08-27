@@ -1,6 +1,28 @@
-# Labels every pull request by the folders it touches, using .github/labeler.yml.
-# Why it matters here: those labels drive the release-note categories.
+# ─────────────────────────────────────────────────────────────────────────────
+# Label PRs — the first link in the changelog chain
+#
+# WHAT IT DOES   Puts labels on a pull request based on which folders it
+#                touches, following the rules in `.github/labeler.yml`.
+#
+# WHEN IT RUNS   On every pull request, including from forks.
+#
+# WHY IT MATTERS Those labels are exactly what `.github/release.yml` groups the
+#                generated release notes by. So the chain runs with no human in
+#                it: touch `src/` → labelled `feature` → appears under
+#                "Features" in the next release. Nobody writes a changelog.
+#
+# WHAT IT NEEDS  `pull-requests: write`, to attach the labels.
+#
+# WHY `pull_request_target` AND NOT `pull_request`
+#                A `pull_request` run from a fork gets a read-only token, so it
+#                cannot label anything. `pull_request_target` runs with the base
+#                repository's permissions — which is why this workflow must never
+#                check out or execute the PR's code. It doesn't: the only step
+#                is a trusted action reading the file list.
+# ─────────────────────────────────────────────────────────────────────────────
 name: Label PRs
+
+run-name: Label PR #${{ github.event.number }}
 
 on: [pull_request_target]
 
@@ -10,6 +32,28 @@ permissions:
 
 jobs:
   label:
+    name: Apply labels by path
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/labeler@v5
+      - name: Label the pull request by the paths it touches
+        uses: actions/labeler@v5
+
+      - name: Explain this run on the summary page
+        if: always()
+        run: |
+          {
+            echo "## Labelled PR #${{ github.event.number }}"
+            echo ""
+            echo "Labels applied automatically from the path rules in \`.github/labeler.yml\`:"
+            echo ""
+            echo "| Paths touched | Label |"
+            echo "|---|---|"
+            echo "| \`src/**\` | \`feature\` |"
+            echo "| \`test/**\` | \`tests\` |"
+            echo "| \`.github/**\` | \`ci\` |"
+            echo "| \`**/*.md\`, \`docs/**\` | \`docs\` |"
+            echo ""
+            echo "These labels decide which section of the next release's notes this PR"
+            echo "lands in — see \`.github/release.yml\`. Result: **${{ job.status }}**"
+          } >> "$GITHUB_STEP_SUMMARY"

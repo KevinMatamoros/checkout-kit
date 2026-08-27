@@ -1,11 +1,31 @@
-# Closes issues and PRs nobody has touched in a while, on a schedule.
-# The point for the workshop: `schedule` needs no human to press anything.
+# ─────────────────────────────────────────────────────────────────────────────
+# Close stale items — housekeeping nobody has to remember
+#
+# WHAT IT DOES   Marks issues and pull requests with no activity for 60 days as
+#                stale, and closes them 14 days later if nothing changes.
+#
+# WHEN IT RUNS   · on a schedule: Mondays at 06:00 UTC
+#                · on demand: the "Run workflow" button in the Actions tab
+#
+# WHY BOTH       `schedule` is the point — this needs no human. `workflow_dispatch`
+#                gives you a button, which turns any script that used to run
+#                "from whoever's laptop" into an auditable action anyone can take.
+#
+# WHAT IT NEEDS  `issues: write` and `pull-requests: write`, to comment and close.
+#
+# EXEMPTIONS     Anything labelled `pinned` or `security` is never touched.
+#
+# NOTE ON CRON   Scheduled workflows run on the DEFAULT BRANCH only, and GitHub
+#                queues them under load — 06:00 means "at or after 06:00".
+# ─────────────────────────────────────────────────────────────────────────────
 name: Close stale items
+
+run-name: Stale sweep (${{ github.event_name }})
 
 on:
   schedule:
-    - cron: '0 6 * * 1'      # Mondays, 06:00 UTC
-  workflow_dispatch:          # ...and a manual button, for demoing it live
+    - cron: '0 6 * * 1'      # minute hour day-of-month month day-of-week → Mondays 06:00 UTC
+  workflow_dispatch:
 
 permissions:
   issues: write
@@ -13,12 +33,37 @@ permissions:
 
 jobs:
   stale:
+    name: Sweep inactive issues and pull requests
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/stale@v9
+      - name: Mark and close inactive items
+        uses: actions/stale@v9
         with:
           days-before-stale: 60
           days-before-close: 14
-          stale-issue-message: 'No activity for 60 days. It will close in 14 days unless something changes.'
-          stale-pr-message: 'No activity for 60 days. It will close in 14 days unless something changes.'
+          stale-issue-message: 'No activity for 60 days. This will close in 14 days unless something changes.'
+          stale-pr-message: 'No activity for 60 days. This will close in 14 days unless something changes.'
           exempt-issue-labels: 'pinned,security'
+          exempt-pr-labels: 'pinned,security'
+
+      - name: Explain this run on the summary page
+        if: always()
+        run: |
+          {
+            echo "## Stale sweep"
+            echo ""
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Triggered by | \`${{ github.event_name }}\` |"
+            echo "| Marked stale after | 60 days of no activity |"
+            echo "| Closed after | a further 14 days |"
+            echo "| Never touched | anything labelled \`pinned\` or \`security\` |"
+            echo "| Result | **${{ job.status }}** |"
+            echo ""
+            if [ "${{ github.event_name }}" = "schedule" ]; then
+              echo "Ran on its cron schedule — Mondays 06:00 UTC. Nobody pressed anything."
+            else
+              echo "Run manually from the Actions tab, via \`workflow_dispatch\`."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

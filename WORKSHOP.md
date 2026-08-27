@@ -124,11 +124,18 @@ categories that grouped those notes.
 
 ## Stop 05 · Automate
 
+Open [`.github/README.md`](.github/README.md) first — it is the one-page index of every
+workflow, what triggers it, what it needs, and the diagram of how they chain into the
+changelog. Then go file by file:
+
 - [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — the anatomy slide, live:
   triggers, a matrix that runs Node 20 and 22 **in parallel as separate jobs**,
   `uses` vs `run`, and `concurrency` cancelling superseded runs.
 - Open a PR and watch the checks appear. Push a commit while CI is still running to
   show the previous run being cancelled.
+- **Click into any run.** Every workflow writes a summary explaining what it checked and
+  why — the trigger, the ref, the Node version, what each guardrail was for. You can
+  teach the whole trigger model from the Actions tab without opening a YAML file.
 - [`.github/CODEOWNERS`](.github/CODEOWNERS) — note the second line: any PR touching
   `src/money.js` requests review automatically.
 - [`.github/dependabot.yml`](.github/dependabot.yml) — monthly PRs for the actions.

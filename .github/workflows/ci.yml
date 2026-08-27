@@ -1,5 +1,22 @@
-# The quality gate. Runs on every PR and every push to main.
-# Make it binding with a ruleset: Settings -> Rules -> Require status checks to pass.
+# ─────────────────────────────────────────────────────────────────────────────
+# CI — the quality gate
+#
+# WHAT IT DOES   Runs the syntax check and the full test suite on every proposed
+#                change, on two Node versions at once.
+#
+# WHEN IT RUNS   · on every pull request, and every update to one
+#                · on every push to main (including merges)
+#
+# WHAT IT NEEDS  Nothing. No secrets, no dependencies to install — the package
+#                has none and the tests use Node's built-in runner.
+#
+# WHAT IT PROVES A change does not break the 21 tests on either supported Node
+#                version. It does NOT block a merge on its own: make it binding
+#                under Settings → Rules → Require status checks to pass.
+#
+# READ THE RESULT  Each job writes a summary to the run page explaining what it
+#                  checked and on which version. Actions tab → click the run.
+# ─────────────────────────────────────────────────────────────────────────────
 name: CI
 
 on:
@@ -7,26 +24,60 @@ on:
   push:
     branches: [main]
 
-# Cancel superseded runs on the same ref instead of paying for them.
+# Two pushes in a row? Cancel the first run instead of paying for a result
+# nobody will look at. Grouped per ref, so branches never cancel each other.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read        # least privilege: this workflow only reads the code
+
 jobs:
   test:
+    name: Test on Node ${{ matrix.node }}
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node: ['20', '22']          # one job per version, in parallel
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+    # One job per entry, running in PARALLEL on separate machines.
+    strategy:
+      fail-fast: false   # let both finish, so you see if only one version breaks
+      matrix:
+        node: ['20', '22']
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Install Node ${{ matrix.node }}
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
 
-      - name: Syntax check
+      - name: Check every file parses
+        id: lint
         run: npm run lint
 
-      - name: Tests
+      - name: Run the test suite
+        id: tests
         run: npm test
+
+      - name: Explain this run on the summary page
+        if: always()
+        run: |
+          {
+            echo "## CI · Node ${{ matrix.node }}"
+            echo ""
+            echo "Ran the syntax check and the full test suite."
+            echo ""
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Result | **${{ job.status }}** |"
+            echo "| Triggered by | \`${{ github.event_name }}\` |"
+            echo "| Ref | \`${{ github.ref_name }}\` |"
+            echo "| Commit | \`${{ github.sha }}\` |"
+            echo "| Node | ${{ matrix.node }} |"
+            echo "| Runner | \`${{ runner.os }}\`, a fresh VM |"
+            echo ""
+            echo "This job is one of two — the matrix runs Node 20 and 22 in parallel"
+            echo "on separate machines. Neither can see the other's filesystem."
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,9 +1,28 @@
-# Publishing a tag creates the Release, with notes generated from the PR titles
-# merged since the previous tag. Nobody opens the web UI.
+# ─────────────────────────────────────────────────────────────────────────────
+# Release — publishing a tag ships a release
 #
-#   npm version minor          # bumps package.json AND creates the tag
-#   git push --follow-tags
+# WHAT IT DOES   Verifies the release is safe to publish, then creates the
+#                GitHub Release with notes generated from the pull requests
+#                merged since the previous tag.
+#
+# WHEN IT RUNS   On a push of any tag beginning with `v` — nothing else.
+#
+# HOW TO USE IT  npm version minor      # bumps package.json AND creates the tag
+#                git push --follow-tags # a plain `git push` does NOT send tags
+#
+# WHAT IT NEEDS  `contents: write`, so the automatic GITHUB_TOKEN may create a
+#                release. That token is minted when the job starts and dies when
+#                it ends — nobody creates or stores it.
+#
+# GUARDRAILS     1. The tests must pass. A red suite stops the release.
+#                2. The tag must match the version in package.json, which is why
+#                   we use `npm version` instead of tagging by hand.
+#
+# WHAT IT DOES NOT DO  Publish to npm. Nothing leaves GitHub.
+# ─────────────────────────────────────────────────────────────────────────────
 name: Release
+
+run-name: Release ${{ github.ref_name }}
 
 on:
   push:
@@ -14,28 +33,57 @@ permissions:
 
 jobs:
   release:
+    name: Verify and publish ${{ github.ref_name }}
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0   # generated notes need the full history
 
-      - uses: actions/setup-node@v4
+    steps:
+      - name: Check out the repository with its full history
+        uses: actions/checkout@v4
+        with:
+          # Generated release notes walk the commits back to the previous tag.
+          # The default shallow clone has only one commit, so the notes come out
+          # empty. This is the single most common reason release notes are blank.
+          fetch-depth: 0
+
+      - name: Install Node
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Tests must pass before anything is published
+      - name: Guardrail 1 — the tests must pass
         run: npm test
 
-      - name: The tag must match the version in package.json
+      - name: Guardrail 2 — the tag must match package.json
+        id: version
         run: |
           pkg="v$(node -p "require('./package.json').version")"
+          echo "package=$pkg" >> "$GITHUB_OUTPUT"
           if [ "$pkg" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::tag $GITHUB_REF_NAME does not match package.json ($pkg)"
+            echo "::error::tag $GITHUB_REF_NAME does not match package.json ($pkg). Use 'npm version' so the two cannot drift."
             exit 1
           fi
+          echo "tag $GITHUB_REF_NAME matches package.json"
 
       - name: Create the GitHub Release
         run: gh release create "$GITHUB_REF_NAME" --generate-notes
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # ephemeral; never create your own
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Explain this run on the summary page
+        if: always()
+        run: |
+          {
+            echo "## Release ${{ github.ref_name }}"
+            echo ""
+            echo "Triggered by pushing the tag \`${{ github.ref_name }}\`. Nobody opened the web UI."
+            echo ""
+            echo "| Step | |"
+            echo "|---|---|"
+            echo "| Tests | must pass before anything is published |"
+            echo "| Tag vs package.json | \`${{ github.ref_name }}\` vs \`${{ steps.version.outputs.package }}\` |"
+            echo "| Release notes | generated from PR titles merged since the previous tag |"
+            echo "| Grouped by | the labels in \`.github/release.yml\` |"
+            echo "| Result | **${{ job.status }}** |"
+            echo ""
+            echo "→ [See the release](${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ github.ref_name }})"
+          } >> "$GITHUB_STEP_SUMMARY"
