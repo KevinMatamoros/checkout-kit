@@ -37,7 +37,7 @@ jobs:
 
     steps:
       - name: Label the pull request by the paths it touches
-        uses: actions/labeler@v5
+        uses: actions/labeler@v7
 
       - name: Explain this run on the summary page
         if: always()
