@@ -149,10 +149,24 @@ workflow is minted when the job starts and dies when it ends. Nobody created it.
 Live demo — commit something that *looks* like a real key and watch the push get blocked:
 
 ```bash
-echo 'const stripeKey = "sk_live_EXAMPLE_REMOVED";' >> src/config.js
+# Generate a key-shaped string at the terminal rather than committing one here —
+# a repo should not contain key-shaped literals, which is the point we are making.
+printf 'const stripeKey = "sk_live_%s";\n' "$(openssl rand -hex 12)" >> src/cart.js
 git commit -am "chore: add payment config"
 git push          # push protection refuses it
 ```
+
+Then undo the demo:
+
+```bash
+git reset --hard origin/main
+```
+
+> **This actually happened while building this repo.** The first push of these very
+> materials was rejected, because the demo instructions originally *contained* a
+> key-shaped string. The history was still private, so the fix was to rewrite it
+> (`filter-branch`) rather than to click "allow this secret" — which is the rule from
+> Stop 01, applied under pressure.
 
 > Then say the important part: **rotate first, clean up after.** Deleting the commit
 > does not invalidate the token.
