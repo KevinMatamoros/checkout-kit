@@ -20,6 +20,10 @@ test("lineTotal validates the shape of an item", () => {
   assert.throws(() => lineTotal(null), TypeError);
 });
 
+test("lineTotal accepts integer-like strings from input fields", () => {
+  assert.equal(lineTotal({ unitPrice: "1250", quantity: "2" }), 2500);
+});
+
 test("subtotal rejects a non-array", () => {
   assert.throws(() => subtotal("nope"), TypeError);
 });
@@ -39,6 +43,12 @@ test("tax is charged on the discounted amount, not the subtotal", () => {
   assert.equal(r.discount, 290);
   assert.equal(r.taxable, 2609);
   assert.equal(r.tax, 183);          // 7% of 2609, not of 2899
+  assert.equal(r.total, 2792);
+});
+
+test("checkout accepts taxRate as a numeric string", () => {
+  const r = checkout({ items: ITEMS, code: "SAVE10", taxRate: "0.07" });
+  assert.equal(r.tax, 183);
   assert.equal(r.total, 2792);
 });
 
