@@ -33,3 +33,8 @@ test("a discount never exceeds the subtotal", () => {
 test("no code means no discount", () => {
   assert.equal(amountFor(null, 2000), 0);
 });
+
+test("LOYALTY15 takes 15% off for returning customers", () => {
+  assert.equal(amountFor(CODES.LOYALTY15, 2000), 300);
+  assert.equal(CODES.LOYALTY15.label, "15% off, thanks for coming back");
+});
